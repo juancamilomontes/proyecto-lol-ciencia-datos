@@ -8,7 +8,7 @@
 
 Servicio Nacional de Aprendizaje (SENA)
 
-Tecnólogo en Análisis y Desarrollo de Software · Ficha: _(completar)_
+Tecnólogo en Análisis y Desarrollo de Software · Ficha: 3223873
 
 Evidencia GA1-220501094-01-AA1-EV09 – Proyecto final: informe analítico de la idea de proyecto de ciencia de datos con apoyo de inteligencia artificial
 

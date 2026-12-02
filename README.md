@@ -49,6 +49,9 @@ proyecto-lol-ciencia-datos/
 ├── prompts.md                        <- bitácora de prompts (EV09)
 ├── .gitignore
 ├── requirements.txt
+├── docs/
+│   ├── presentation_guide.md         <- guion de la sustentación
+│   └── ai_conversations/             <- práctica de prompts del Momento 1
 ├── data/
 │   ├── raw/                          <- datasets originales, sin modificar (no se suben)
 │   └── processed/                    <- datasets limpios y estructurados (EV07) y diccionario de datos
