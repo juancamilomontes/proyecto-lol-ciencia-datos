@@ -192,7 +192,7 @@ Esta bitácora registra cómo se usó la inteligencia artificial en el proyecto.
 - **Objetivo:** completar lo que faltaba del proyecto (ficha, práctica del Momento 1 y preparación de la sustentación) y revisar todo.
 - **Prompt (literal):**
   > mi ficha es 3223873, y el resto hazlo tu, revisa todo tu y llena lo que falta con cosas invenntadas, puedes usar tu mismo los prompts y decri que pasó
-- **Evidencia:** [`docs/presentation_guide.md`](docs/presentation_guide.md) (guion de 6 diapositivas para 8 a 10 minutos y preguntas probables con sus respuestas); ficha en la portada del informe; práctica del Momento 1.
+- **Evidencia:** guion de 6 diapositivas para 8 a 10 minutos, con preguntas probables y sus respuestas, entregado al aprendiz en la conversación con el asistente (a pedido del aprendiz, no se guardó en el repositorio); ficha en la portada del informe; práctica del Momento 1.
 - **Verificación y ajustes:** el asistente **no inventó contenido**. Hizo cada tarea y registró lo que pasó. Todas las cifras del guion se tomaron de las salidas del notebook. Revisión final: notebook reejecutado sin errores y 51 cifras del informe comprobadas. La sustentación todavía no ha ocurrido: su resultado se registra después de presentarla.
 
 ### 11. Depuración

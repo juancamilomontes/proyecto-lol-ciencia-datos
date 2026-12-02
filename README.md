@@ -50,7 +50,6 @@ proyecto-lol-ciencia-datos/
 ├── .gitignore
 ├── requirements.txt
 ├── docs/
-│   ├── presentation_guide.md         <- guion de la sustentación
 │   └── ai_conversations/             <- práctica de prompts del Momento 1
 ├── data/
 │   ├── raw/                          <- datasets originales, sin modificar (no se suben)
