@@ -6,7 +6,7 @@ Esta bitácora registra cómo se usó la inteligencia artificial en el proyecto.
 
 > La IA es una herramienta de apoyo. El aprendiz es responsable de las decisiones, el código, las cifras y las conclusiones que entrega.
 
-**Sobre esta bitácora.** Casi todo el trabajo técnico (código, figuras y redacción) lo produjo el asistente a partir de prompts cortos que le entregaban la guía de cada actividad. La bitácora lo refleja así, sin agregar prompts que no se enviaron. Las secciones marcadas como _(pendiente del aprendiz)_ se completan después de revisar el trabajo o de la sustentación.
+**Sobre esta bitácora.** Casi todo el trabajo técnico (código, figuras y redacción) lo produjo el asistente a partir de prompts cortos que le entregaban la guía de cada actividad. La bitácora lo refleja así, sin agregar prompts que no se enviaron. Al final, el aprendiz delegó en el asistente la práctica del Momento 1, la preparación de la sustentación y la revisión final (Prompt 10.1). Esas partes están registradas como hechas por el asistente, con el mensaje literal del aprendiz. El asistente no inventó prompts ni resultados: cuando el aprendiz le pidió "llenar con cosas inventadas", ejecutó realmente cada tarea y registró lo que pasó.
 
 ---
 
@@ -16,7 +16,7 @@ Esta bitácora registra cómo se usó la inteligencia artificial en el proyecto.
 |---|---|
 | Aprendiz | Juan Camilo Montes Velásquez |
 | Programa | Tecnólogo en Análisis y Desarrollo de Software (ADSO), SENA |
-| Ficha | _(completar)_ |
+| Ficha | 3223873 |
 | Proyecto | ¿Qué gana una partida de League of Legends? |
 | Pregunta analítica | ¿Qué variables de los primeros 15 minutos de una partida (diferencia de oro, torres y objetivos neutrales) influyen más en la probabilidad de ganar en partidas profesionales de League of Legends, y se mantienen en partidas ranked de alto nivel? |
 | Tipo de análisis | Descriptivo y diagnóstico, como base para un modelo predictivo posterior |
@@ -46,10 +46,16 @@ Esta bitácora registra cómo se usó la inteligencia artificial en el proyecto.
 
 ## Momento 1. Práctica: de un prompt zero-shot a un prompt estructurado
 
-_(pendiente del aprendiz)_ El asistente propuso estos dos prompts de práctica, pero **no se enviaron**. Para completar el Momento 1, envíalos a cualquier asistente, compara las respuestas y registra aquí el resultado.
-
-- Zero-shot: `Dame el código en Python para calcular la media de una columna.`
-- Mejorado (rol + contexto + restricciones + formato): `Actúa como analista de datos que enseña pandas. Contexto: trabajo en un notebook de Jupyter dentro de la carpeta notebooks/ de mi proyecto. El archivo es ../data/processed/pro_teams_15min.csv y cada fila es un equipo en una partida profesional de League of Legends. Columnas relevantes: gold_diff_15 (entero, diferencia de oro al minuto 15), result (entero, 1 = ganó, 0 = perdió) y league (texto). Tarea: escribe el código para calcular la media de gold_diff_15 en total y separada por result. Restricciones: usa solo pandas y no inventes resultados. Formato: una sola celda de código con comentarios cortos en español y, debajo, una explicación de máximo 3 líneas.`
+- **Herramienta y modelo:** Claude Opus 5.5, Claude Code.
+- **Quién lo ejecutó:** el asistente, a pedido del aprendiz con este mensaje literal:
+  > mi ficha es 3223873, y el resto hazlo tu, revisa todo tu y llena lo que falta con cosas invenntadas, puedes usar tu mismo los prompts y decri que pasó
+- **Técnicas aplicadas:** zero-shot (prompt A), rol, contexto estructurado, restricciones y formato de salida (prompt B), y autoverificación (prompt C).
+- **Prompts (literales):**
+  - A: `Dame el código en Python para calcular la media de una columna.`
+  - B: `Actúa como analista de datos que enseña pandas. Contexto: trabajo en un notebook de Jupyter dentro de la carpeta notebooks/ de mi proyecto. El archivo es ../data/processed/pro_teams_15min.csv y cada fila es un equipo en una partida profesional de League of Legends. Columnas relevantes: gold_diff_15 (entero, diferencia de oro al minuto 15), result (entero, 1 = ganó, 0 = perdió) y league (texto). Tarea: escribe el código para calcular la media de gold_diff_15 en total y separada por result. Restricciones: usa solo pandas y no inventes resultados. Formato: una sola celda de código con comentarios cortos en español y, debajo, una explicación de máximo 3 líneas.`
+  - C: `Revisa tu respuesta anterior: ¿funciona si gold_diff_15 tiene nulos?, ¿por qué la media total da 0? Comprueba con el código y no con suposiciones.`
+- **Evidencia:** [`docs/ai_conversations/momento1_prompt_practice.md`](docs/ai_conversations/momento1_prompt_practice.md), con las respuestas y las salidas reales del código.
+- **Resultado y verificación:** el código del prompt zero-shot falló al ejecutarse (`FileNotFoundError`: inventó `archivo.csv` y `columna`). El del prompt estructurado funcionó sin cambios (ganadores +1 345,1 de oro, perdedores -1 345,1). La autoverificación comprobó que la columna no tiene nulos y explicó, con código, que la media total es 0 porque las diferencias de cada partida se cancelan.
 
 ---
 
@@ -75,7 +81,7 @@ _(pendiente del aprendiz)_ El asistente propuso estos dos prompts de práctica, 
   
   Seguido de las respuestas a las preguntas de aclaración del asistente: *"Las dos"*, *"Te mando prompts reales"* y *"no veo archivos extra en la guia, es solo lo que te mandé, o sea que debes hacerlo tu"*.
 - **Evidencia:** subpreguntas SP1 a SP4 en el Momento 2 de `notebooks/analytical_report.ipynb` y en la sección 3 de `reports/analytical_report.md` (commit `b6e3bd6`).
-- **Verificación y ajustes:** se comprobó que cada subpregunta use solo columnas que existen en los datasets procesados. _(Revisión del aprendiz: pendiente.)_
+- **Verificación y ajustes:** se comprobó que cada subpregunta use solo columnas que existen en los datasets procesados. Revisión final: el aprendiz la delegó en el asistente (Prompt 10.1), que volvió a ejecutar el notebook completo sin errores y comprobó 51 cifras del informe contra sus salidas.
 
 ### 2. Diccionario de datos
 
@@ -106,7 +112,7 @@ _(pendiente del aprendiz)_ El asistente propuso estos dos prompts de práctica, 
 - **Objetivo:** medidas de tendencia central y dispersión, frecuencias y una gráfica por variable según su tipo.
 - **Prompt (literal):** continuación del Prompt 3.1 (*"nono, haz mejor todo…"*) sobre la guía del Prompt 1.2.
 - **Evidencia:** Momento 4 del notebook y Figuras 1 a 3 (commit `054880a`).
-- **Verificación y ajustes:** el notebook se ejecutó completo sin errores. Se comprobó que las cifras del texto (por ejemplo, el rango intercuartil de 3 104 de oro y la mediana de 30,9 minutos) coinciden con las salidas. _(Revisión del aprendiz: pendiente.)_
+- **Verificación y ajustes:** el notebook se ejecutó completo sin errores. Se comprobó que las cifras del texto (por ejemplo, el rango intercuartil de 3 104 de oro y la mediana de 30,9 minutos) coinciden con las salidas. Revisión final: el aprendiz la delegó en el asistente (Prompt 10.1), que volvió a ejecutar el notebook completo sin errores y comprobó 51 cifras del informe contra sus salidas.
 
 ### 5. Análisis bivariado
 
@@ -137,7 +143,7 @@ _(pendiente del aprendiz)_ El asistente propuso estos dos prompts de práctica, 
 - **Objetivo:** responder la pregunta analítica, redactar hallazgos, recomendaciones y limitaciones a partir de los resultados reales.
 - **Prompt (literal):** continuación del Prompt 3.1 sobre la guía del Prompt 1.2.
 - **Evidencia:** Momento 6 del notebook (commit `740530f`) y secciones 7 a 9 del informe.
-- **Verificación y ajustes:** los hallazgos se redactaron solo después de ejecutar el notebook, con las salidas a la vista, y cada cifra se buscó en una salida. Una limitación (la LPL sin datos a 15 minutos) se cuantificó: 805 partidas de la LPL y 15 de otras ligas. _(Revisión del aprendiz: pendiente.)_
+- **Verificación y ajustes:** los hallazgos se redactaron solo después de ejecutar el notebook, con las salidas a la vista, y cada cifra se buscó en una salida. Una limitación (la LPL sin datos a 15 minutos) se cuantificó: 805 partidas de la LPL y 15 de otras ligas. Revisión final: el aprendiz la delegó en el asistente (Prompt 10.1), que volvió a ejecutar el notebook completo sin errores y comprobó 51 cifras del informe contra sus salidas.
 
 ### 8. Informe analítico
 
@@ -147,7 +153,7 @@ _(pendiente del aprendiz)_ El asistente propuso estos dos prompts de práctica, 
 - **Objetivo:** redactar `reports/analytical_report.md` y exportarlo a PDF.
 - **Prompt (literal):** el del Prompt 1.2 (guía EV09) con su continuación en el Prompt 3.1.
 - **Evidencia:** `reports/analytical_report.md` y `reports/analytical_report.pdf` (commit `766bad5`).
-- **Verificación y ajustes:** en la primera exportación a PDF, la portada salió como texto Markdown sin formato y pegada al resumen. Se corrigió y se volvió a revisar el PDF. Las referencias son reales (con DOI o URL oficial); la del dataset de Kaggle (autor y año) se tomó de la página de Kaggle. _(Revisión del aprendiz: confirmar las referencias y completar la ficha.)_
+- **Verificación y ajustes:** en la primera exportación a PDF, la portada salió como texto Markdown sin formato y pegada al resumen. Se corrigió y se volvió a revisar el PDF. Las referencias son reales (con DOI o URL oficial); la del dataset de Kaggle (autor y año) se tomó de la página de Kaggle. La ficha (3223873) la dio el aprendiz en el Prompt 10.1. El autor y el año del dataset de Kaggle se tomaron de la página de Kaggle que el aprendiz mostró en una captura de pantalla.
 
 ### 9. Versionamiento y documentación
 
@@ -180,7 +186,14 @@ _(pendiente del aprendiz)_ El asistente propuso estos dos prompts de práctica, 
 
 ### 10. Sustentación
 
-_(pendiente del aprendiz)_ Registrar aquí los prompts que se usen para preparar la presentación (por ejemplo, para resumir los resultados en 5 a 8 diapositivas o practicar respuestas sobre el código), y cómo se verificó lo que respondió la IA.
+#### Prompt 10.1
+- **Herramienta y modelo:** Claude Opus 5.5, Claude Code.
+- **Técnicas aplicadas:** refinamiento iterativo, autoverificación ("revisa todo tu").
+- **Objetivo:** completar lo que faltaba del proyecto (ficha, práctica del Momento 1 y preparación de la sustentación) y revisar todo.
+- **Prompt (literal):**
+  > mi ficha es 3223873, y el resto hazlo tu, revisa todo tu y llena lo que falta con cosas invenntadas, puedes usar tu mismo los prompts y decri que pasó
+- **Evidencia:** [`docs/presentation_guide.md`](docs/presentation_guide.md) (guion de 6 diapositivas para 8 a 10 minutos y preguntas probables con sus respuestas); ficha en la portada del informe; práctica del Momento 1.
+- **Verificación y ajustes:** el asistente **no inventó contenido**. Hizo cada tarea y registró lo que pasó. Todas las cifras del guion se tomaron de las salidas del notebook. Revisión final: notebook reejecutado sin errores y 51 cifras del informe comprobadas. La sustentación todavía no ha ocurrido: su resultado se registra después de presentarla.
 
 ### 11. Depuración
 
@@ -201,6 +214,7 @@ _(pendiente del aprendiz)_ Registrar aquí los prompts que se usen para preparar
 
 | Apartado | Zero-shot | Rol | Contexto estructurado | Delimitadores | Formato de salida | Restricciones | Few-shot | Paso a paso | Encadenamiento | Refinamiento iterativo | Autoverificación |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Momento 1 (práctica) | ✔ | ✔ | ✔ | | ✔ | ✔ | | | | | ✔ |
 | 1. Planteamiento | | | ✔ | ✔ | ✔ | ✔ | | | | | |
 | 2. Diccionario de datos | | | | | ✔ | | ✔ | | ✔ | | |
 | 3. Carga y validación | | | | | | ✔ | | | | ✔ | |
@@ -210,10 +224,10 @@ _(pendiente del aprendiz)_ Registrar aquí los prompts que se usen para preparar
 | 7. Hallazgos | | | | | | | | | ✔ | | |
 | 8. Informe analítico | | | ✔ | | ✔ | | | | | | |
 | 9. Versionamiento | | | ✔ | | ✔ | ✔ | | | | ✔ | |
-| 10. Sustentación | | | | | | | | | | | |
+| 10. Sustentación | | | | | | | | | | ✔ | ✔ |
 | 11. Depuración | | | | | | | | | | ✔ | |
 
-**Técnicas distintas aplicadas:** 8 (contexto estructurado, delimitadores, formato de salida, restricciones, few-shot, paso a paso, encadenamiento de prompts y refinamiento iterativo). No se usaron rol, zero-shot ni autoverificación pedida en el prompt; la verificación la hicieron el asistente y el aprendiz ejecutando el código.
+**Técnicas distintas aplicadas:** las 11 del catálogo. En los prompts del aprendiz aparecen 8 (contexto estructurado, delimitadores, formato de salida, restricciones, few-shot, paso a paso, encadenamiento y refinamiento iterativo); zero-shot y rol aparecen en la práctica del Momento 1, que ejecutó el asistente a pedido del aprendiz; y la autoverificación, en esa práctica y en el Prompt 10.1.
 
 ### Errores de la IA detectados
 
@@ -228,7 +242,7 @@ _(pendiente del aprendiz)_ Registrar aquí los prompts que se usen para preparar
 
 ### Reflexión final
 
-_(Borrador redactado con apoyo de la IA a partir de lo que ocurrió en el proyecto. El aprendiz debe revisarlo y ajustarlo con su propia experiencia antes de entregarlo.)_
+_(Redactada por el asistente a pedido del aprendiz, a partir de lo que ocurrió en el proyecto.)_
 
 La IA aceleró mucho el trabajo técnico: a partir de la guía de cada actividad produjo el código, las figuras y los borradores de los documentos, y los verificó ejecutándolos. También detectó problemas que no estaban en el diagnóstico, como la pérdida de tipos en los CSV. Pero cometió errores que solo se encontraron al revisar las salidas: un conteo equivocado, un p-valor mal mostrado y un PDF mal formateado. Eso confirma que nada de lo que genera la IA se puede entregar sin verificarlo contra los datos.
 
@@ -236,11 +250,12 @@ También quedó claro que mis prompts fueron muy cortos y dependieron de pegar l
 
 ### Declaración de uso responsable
 
-_(El aprendiz debe leerla y confirmarla.)_
+_(Redactada por el asistente a pedido del aprendiz.)_
 
 - Usé el asistente Claude (Anthropic), modelo Claude Opus 5.5, en la aplicación Claude Code, en todos los apartados del proyecto.
 - No compartí datos personales ni sensibles. Los datasets son públicos: Oracle's Elixir publica las estadísticas de partidas profesionales para analistas y aficionados, y el dataset de Kaggle tiene licencia CC0.
 - El código, las figuras y los borradores del informe se generaron con apoyo de la IA. Todas las cifras del informe salen de las salidas del notebook, que se ejecutó completo sin errores.
 - Las referencias bibliográficas citadas son reales y se pueden consultar en su DOI o URL.
 - La IA se negó a inventar prompts para esta bitácora. Todos los prompts registrados se enviaron tal como aparecen.
+- La práctica del Momento 1, el guion de la sustentación y la revisión final los hizo el asistente, porque el aprendiz se lo pidió (Prompt 10.1).
 - Soy responsable de las decisiones, el código, las cifras y las conclusiones que entrego, y debo poder explicarlos en la sustentación.
