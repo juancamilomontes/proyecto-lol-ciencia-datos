@@ -1,0 +1,20 @@
+variable,descripcion,dtype_pandas,tipo_estadistico,unidad,dataset
+game_id,Identificador de la partida,str,Cualitativa nominal,—,pro_teams_clean
+league,Liga o torneo,category,Cualitativa nominal,—,pro_teams_clean
+date,Fecha y hora de la partida,datetime64[us],Cuantitativa continua,fecha y hora,pro_teams_clean
+patch,Versión del juego,str,Cualitativa ordinal,—,pro_teams_clean
+playoffs,Partida de eliminatorias (1) o fase regular (0),int8,Cualitativa nominal,—,pro_teams_clean
+side,Lado del mapa (blue / red),category,Cualitativa nominal,—,pro_teams_clean
+team,Nombre del equipo,str,Cualitativa nominal,—,pro_teams_clean
+result,Ganó (1) o perdió (0),int8,Cualitativa nominal,—,pro_teams_clean
+first_blood,Logró el primer asesinato (1/0),Int8,Cualitativa nominal,—,pro_teams_clean
+first_dragon,Tomó el primer dragón (1/0),Int8,Cualitativa nominal,—,pro_teams_clean
+first_herald,Tomó el primer heraldo (1/0),Int8,Cualitativa nominal,—,pro_teams_clean
+first_tower,Destruyó la primera torre (1/0),Int8,Cualitativa nominal,—,pro_teams_clean
+void_grubs,Larvas del vacío tomadas,int8,Cuantitativa discreta,larvas,pro_teams_clean
+gold_diff_15,Diferencia de oro con el rival al minuto 15,Int32,Cuantitativa continua,oro,pro_teams_clean
+xp_diff_15,Diferencia de experiencia con el rival al minuto 15,Int32,Cuantitativa continua,puntos de experiencia,pro_teams_clean
+cs_diff_15,Diferencia de súbditos y monstruos eliminados al minuto 15,Int16,Cuantitativa discreta,unidades,pro_teams_clean
+kills_15,Asesinatos del equipo al minuto 15,Int16,Cuantitativa discreta,asesinatos,pro_teams_clean
+deaths_15,Muertes del equipo al minuto 15,Int16,Cuantitativa discreta,muertes,pro_teams_clean
+game_length_min,Duración de la partida,float64,Cuantitativa continua,minutos,pro_teams_clean

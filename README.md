@@ -1,107 +1,75 @@
-# Proyecto de ciencia de datos: ¿qué gana una partida de League of Legends?
+# ¿Qué gana una partida de League of Legends?
 
-**Aprendiz:** Juan Camilo Montes Velásquez
-**Programa:** Tecnólogo en Análisis y Desarrollo de Software (ADSO), SENA
+**Proyecto de ciencia de datos** · Juan Camilo Montes Velásquez · Tecnólogo en Análisis y Desarrollo de Software (ADSO), SENA
 
 ## Descripción
 
-El proyecto busca identificar qué pasa en los primeros minutos de una partida de League of Legends que más se relaciona con ganarla, para que jugadores y entrenadores sepan en qué enfocarse al inicio basándose en datos y no en opiniones.
+El proyecto identifica qué pasa en los primeros minutos de una partida de League of Legends que más se relaciona con ganarla, para que jugadores y entrenadores sepan en qué enfocarse al inicio basándose en datos y no en opiniones.
 
 **Pregunta analítica:** ¿Qué variables de los primeros 15 minutos de una partida (diferencia de oro, torres y objetivos neutrales) influyen más en la probabilidad de ganar en partidas profesionales de League of Legends, y se mantienen en partidas ranked de alto nivel?
 
+- 📄 **Informe analítico:** [`reports/analytical_report.md`](reports/analytical_report.md) · [PDF](reports/analytical_report.pdf)
+- 🤖 **Bitácora de prompts (uso de IA):** [`prompts.md`](prompts.md)
+
+## Resultados
+
+- La **diferencia de oro al minuto 15** es la variable más relacionada con ganar (correlación de 0,523). Con 1 000 o más de oro de ventaja, un equipo profesional gana el **80,9 %** de las partidas, y con más de 3 000, el **93,9 %**.
+- Entre los objetivos tempranos, la **primera torre** es el más importante (**70,1 %** de victorias), seguida del primer heraldo (66,5 %). El first blood (57,8 %) y el primer dragón (57,6 %) pesan mucho menos.
+- El patrón **se mantiene en ranked**: con más de 1 000 de oro de ventaja al minuto 10 se gana el 79,9 % de las partidas ranked y el 80,8 % de las profesionales.
+- Aun así, el **27,1 %** de los ganadores iba detrás en oro al minuto 15: la ventaja temprana ayuda mucho, pero no garantiza la victoria.
+
+![Tasa de victoria según la diferencia de oro al minuto 15](reports/figures/win_rate_by_gold_diff.png)
+
+![Tasa de victoria según el primer objetivo conseguido](reports/figures/win_rate_by_first_objective.png)
+
+**Recomendaciones:** usar la diferencia de oro al minuto 15 como indicador principal del juego temprano (meta: 1 000 de ventaja), priorizar la primera torre y el heraldo sobre el first blood y el primer dragón, y entrenar el juego en desventaja.
+
+## Evidencias del proyecto
+
 | Evidencia | Contenido | Notebook | Documento |
 |---|---|---|---|
-| GA1-220501094-01-AA1-EV05 – Diagnóstico de calidad | Carga, inspección y diagnóstico de los datasets | [`notebooks/data_quality.ipynb`](notebooks/data_quality.ipynb) | [`reports/data_quality.md`](reports/data_quality.md) |
-| GA1-220501094-01-AA1-EV07 – Preparación, limpieza y estructuración | Limpieza, análisis con indicadores y estructuración de los datos | [`notebooks/data_preparation.ipynb`](notebooks/data_preparation.ipynb) | Este README (sección *Transformaciones*) |
+| EV05 – Diagnóstico de calidad | Carga, inspección y diagnóstico de los datasets | [`data_quality.ipynb`](notebooks/data_quality.ipynb) | [`data_quality.md`](reports/data_quality.md) |
+| EV07 – Preparación de datos | Limpieza, indicadores y estructuración | [`data_preparation.ipynb`](notebooks/data_preparation.ipynb) | Sección *Preparación de los datos* de este README |
+| EV09 – Informe analítico | Análisis univariado y bivariado, figuras, hallazgos y recomendaciones | [`analytical_report.ipynb`](notebooks/analytical_report.ipynb) | [`analytical_report.md`](reports/analytical_report.md) · [`prompts.md`](prompts.md) |
 
 ## Fuentes de datos
 
-| Dataset | Fuente | Archivo | Contenido | Uso |
-|---|---|---|---|---|
-| Partidas profesionales 2025 | [Oracle's Elixir](https://oracleselixir.com/tools/downloads) | `2025_LoL_esports_match_data_from_OraclesElixir.csv` | 120.528 filas × 165 columnas: 10.044 partidas de 45 ligas, con 12 filas por partida (10 jugadores + 2 equipos) | Dataset principal: variables a los 10 y 15 minutos y resultado |
-| Partidas ranked Diamante | [Kaggle](https://www.kaggle.com/datasets/bobbyscience/league-of-legends-diamond-ranked-games-10-min) (licencia CC0) | `high_diamond_ranked_10min.csv` | 9.879 partidas × 40 columnas, una fila por partida con datos de los dos equipos a los 10 minutos | Comprobar si los patrones se mantienen en ranked |
+| Dataset | Fuente | Archivo | Contenido |
+|---|---|---|---|
+| Partidas profesionales 2025 | [Oracle's Elixir](https://oracleselixir.com/tools/downloads) | `2025_LoL_esports_match_data_from_OraclesElixir.csv` | 120 528 filas × 165 columnas: 10 044 partidas de 45 ligas (12 filas por partida) |
+| Partidas ranked Diamante | [Kaggle](https://www.kaggle.com/datasets/bobbyscience/league-of-legends-diamond-ranked-games-10-min) (licencia CC0) | `high_diamond_ranked_10min.csv` | 9 879 partidas × 40 columnas, datos de los primeros 10 minutos |
 
-Los CSV originales **no se suben al repositorio** por su tamaño. Descárgalos de los enlaces anteriores y guárdalos sin modificar en `data/raw/` con el nombre indicado. Los datos de partidas son propiedad de Riot Games y su uso debe seguir sus términos y políticas.
+Los CSV originales **no se suben al repositorio** por su tamaño. Descárgalos de los enlaces y guárdalos sin modificar en `data/raw/` con el nombre indicado. Los datos de partidas son propiedad de Riot Games y su uso debe seguir sus términos y políticas.
 
-## Estructura
+## Estructura del repositorio
 
 ```
 proyecto-lol-ciencia-datos/
 ├── README.md
+├── prompts.md                        <- bitácora de prompts (EV09)
 ├── .gitignore
 ├── requirements.txt
 ├── data/
-│   ├── raw/                              <- datasets originales, sin modificar (no se suben)
-│   └── processed/                        <- datasets limpios y estructurados (EV07)
+│   ├── raw/                          <- datasets originales, sin modificar (no se suben)
+│   └── processed/                    <- datasets limpios y estructurados (EV07) y diccionario de datos
 ├── notebooks/
-│   ├── data_quality.ipynb                <- diagnóstico de calidad (EV05)
-│   └── data_preparation.ipynb            <- limpieza, análisis y estructuración (EV07)
+│   ├── data_quality.ipynb            <- diagnóstico de calidad (EV05)
+│   ├── data_preparation.ipynb        <- limpieza, análisis y estructuración (EV07)
+│   └── analytical_report.ipynb       <- análisis del informe final (EV09)
 └── reports/
-    └── data_quality.md                   <- informe del diagnóstico (EV05)
+    ├── data_quality.md               <- informe del diagnóstico (EV05)
+    ├── analytical_report.md          <- informe analítico (EV09)
+    ├── analytical_report.pdf
+    └── figures/                      <- 10 figuras del informe
 ```
 
-## Transformaciones realizadas (EV07)
-
-Todas se hacen en `notebooks/data_preparation.ipynb`, sobre copias en memoria. Los archivos de `data/raw/` no se modifican.
-
-### 1. Limpieza y estandarización
-
-| Problema (diagnóstico) | Tratamiento |
-|---|---|
-| 12 filas por partida en el dataset profesional | Solo las filas de equipo (`position == 'team'`): 20.088 filas, 2 por partida |
-| 165 columnas, muchas de fin de partida | 28 columnas de inicio de partida, renombradas a inglés `snake_case`. Se excluyen los totales de fin de partida para evitar fuga de información |
-| Nulos en las variables a 10 y 15 min (1.640 filas de partidas `partial`, casi todas de la LPL) | Se conservan y se marcan con `has_early_stats = False`; se excluyen del análisis a 15 minutos |
-| `split` vacío en torneos sin splits (2.724) | Rellenado con `'No split'` |
-| 1 partida sin first blood pero con 38 asesinatos | `first_blood` como nulo en esa partida (dato no registrado) |
-| `year` = 2026 en partidas de 2025 | Renombrado a `season`; el periodo se toma de `date` |
-| `patch` decimal, `date` texto, banderas y diferencias como `float64`, `gameId` numérico | `patch` a texto (`'15.10'`), `date` a fecha, enteros *nullable* (`Int8`/`Int16`/`Int32`), categorías y `gameId` a texto |
-| Columnas redundantes en ranked (`redGoldDiff`, `EliteMonsters`, `CSPerMin`…) y wards atípicos | Se eliminan 8 columnas redundantes y 12 fuera del alcance de la pregunta (incluidos los wards) |
-
-La limpieza está en funciones reutilizables encadenadas con `pipe()`. Cada paso queda registrado en `cleaning_log.csv` y el resultado se valida con `assert`: 2 equipos y un ganador por partida, diferencias de oro simétricas, formatos y fechas correctos.
-
-### 2. Filtrado, agrupación e indicadores
-
-Se usan filtros booleanos, `between`, `isin` y `query`, ordenamiento con `nsmallest`/`nlargest`, `groupby` + `agg`, categorización con `pd.cut` y `pivot_table`. Indicadores principales (partidas profesionales con datos a 15 minutos):
-
-| Indicador | Resultado |
-|---|---|
-| Tasa de victoria con el primer objetivo | Primera torre 70,1 %, primer heraldo 66,5 %, first blood 57,8 %, primer dragón 57,6 % |
-| Tasa de victoria por diferencia de oro a los 15 min | Del 6,1 % (más de 3.000 abajo) al 93,9 % (más de 3.000 arriba); 50 % en partidas parejas |
-| Diferencias promedio de los ganadores a los 15 min | +1.345 de oro, +952 de experiencia, +17 de CS y +1,6 asesinatos netos |
-| Correlación con ganar | Oro 0,523 · experiencia 0,492 · CS 0,449 · primera torre 0,402 · primer heraldo 0,329 · first blood 0,155 · primer dragón 0,152 |
-
-### 3. Combinación y estructuración
-
-- **`merge`** del equipo azul con el rojo de cada partida profesional (`validate='1:1'`, `indicator=True`), con comprobación de resultados complementarios y diferencias simétricas.
-- **Reestructuración del ranked** de una fila por partida a una fila por equipo con `concat`, usando el mismo esquema que el profesional.
-- **`concat` de las dos fuentes** en un dataset consolidado a los 10 minutos, con una columna `source`. Los dos datasets **no se unen con `merge`** porque no comparten ninguna clave: son partidas distintas, y unirlos sería una combinación artificial.
-- Verificación de claves únicas, cantidad de registros e integridad antes de exportar, y relectura de los archivos exportados.
-
-**Resultado:** con más de 1.000 de oro de ventaja a los 10 minutos se gana el 80,8 % de las partidas profesionales y el 79,9 % de las ranked. Los patrones se mantienen en los dos niveles.
-
-### Datasets procesados (`data/processed/`)
-
-| Archivo | Una fila es | Filas | Contenido |
-|---|---|---|---|
-| `pro_teams_clean.parquet` | Un equipo en una partida profesional | 20.088 | Dataset profesional limpio, incluidas las partidas `partial` (marcadas con `has_early_stats`) |
-| `pro_teams_15min.csv` | Un equipo en una partida profesional | 18.448 | Solo partidas con datos a 15 minutos completos; sin nulos. **Dataset principal de análisis** |
-| `pro_games.csv` | Una partida profesional | 10.044 | Equipo azul y rojo en columnas (resultado del `merge`) |
-| `ranked_teams_10min.csv` | Un equipo en una partida ranked | 19.758 | Dataset ranked reestructurado |
-| `early_game_10min.csv` / `.parquet` | Un equipo | 38.206 | Las dos fuentes con el mismo esquema a los 10 minutos (columna `source`); sin nulos |
-| `win_rate_by_objective_pro.csv`, `win_rate_by_objective_ranked.csv` | Un objetivo | 4 | Indicador 1 |
-| `win_rate_by_gold_diff_15.csv` | Un tramo de oro | 5 | Indicador 2 |
-| `correlation_with_win_15min.csv` | Una variable | 8 | Indicador 4 |
-| `cleaning_log.csv` | Un paso del pipeline | 11 | Registro de cambios de la limpieza |
-| `quality_before_after.csv` | Un dataset | 7 | Calidad antes y después del procesamiento |
-
-## Cómo ejecutarlo
+## Cómo reproducir el análisis
 
 Requisitos: Python 3.12 o superior (pandas 3 necesita 3.11+) y Git.
 
 ```bash
 git clone https://github.com/juancamilomontes/proyecto-lol-ciencia-datos.git
 cd proyecto-lol-ciencia-datos
-git checkout develop
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # Windows PowerShell
 # source .venv/bin/activate          # macOS / Linux
@@ -110,14 +78,28 @@ jupyter lab
 ```
 
 1. Descarga los dos CSV (ver **Fuentes de datos**) y guárdalos en `data/raw/`.
-2. Abre `notebooks/data_quality.ipynb` para ver el diagnóstico de calidad (EV05).
-3. Abre `notebooks/data_preparation.ipynb` y ejecuta todas las celdas en orden (*Run → Run All Cells*). Cada sección usa las variables de la anterior. Tarda menos de un minuto y vuelve a generar los archivos de `data/processed/`.
+2. Ejecuta, en orden y completos (*Kernel → Restart & Run All*), los notebooks:
+   1. `notebooks/data_quality.ipynb`: diagnóstico de calidad.
+   2. `notebooks/data_preparation.ipynb`: genera los archivos de `data/processed/`.
+   3. `notebooks/analytical_report.ipynb`: análisis y figuras de `reports/figures/`.
 
-`requirements.txt` se generó con `python -m pip freeze` (pandas 3.1.1, NumPy 2.5.4, PyArrow 26.0.1 para Parquet y JupyterLab 4.6.5). Si PowerShell bloquea la activación, ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+El repositorio ya incluye los archivos de `data/processed/` y las figuras, así que el tercer notebook también se puede ejecutar sin los dos primeros. `requirements.txt` se generó con `python -m pip freeze` e incluye pandas 3.1.1, NumPy, PyArrow (para Parquet), Matplotlib 3.11.2 y JupyterLab. Si PowerShell bloquea la activación, ejecuta una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+## Preparación de los datos (EV07)
+
+| Problema (diagnóstico EV05) | Tratamiento |
+|---|---|
+| 12 filas por partida | Solo las filas de equipo: 20 088 filas, 2 por partida |
+| 165 columnas, muchas de fin de partida | 28 columnas de inicio de partida, con nombres en inglés; se excluyen los totales de fin de partida para evitar fuga de información |
+| Nulos a 10 y 15 minutos (partidas `partial`, sobre todo de la LPL) | Se marcan con `has_early_stats` y se excluyen del análisis a 15 minutos |
+| Tipos incorrectos (`patch`, `date`, banderas, `gameId`) | Corregidos; se usan enteros *nullable* y categorías |
+| `year` no coincide con `date` | Renombrado a `season`; el periodo se toma de `date` |
+| Columnas redundantes y wards atípicos en ranked | Eliminados del dataset estructurado |
+| Dos estructuras distintas | `merge` del equipo azul con el rojo (`validate='1:1'`) y `concat` de las dos fuentes con el mismo esquema |
+| Los CSV pierden los tipos (detectado en EV09) | El análisis usa los archivos Parquet |
 
 ## Flujo de trabajo con Git
 
-- `main` guarda las versiones estables.
-- `develop` integra el trabajo de cada actividad.
-- Cada actividad se desarrolla en una rama propia y se integra en `develop` con `git merge --no-ff`: `feat/entorno` (entorno) y `feature/project-data-preparation` (EV07).
-- Las versiones del diagnóstico están marcadas con tags (`v0.1`, `v0.2`, `v1.0`).
+- `main`: versiones estables. La versión final del proyecto es el tag **`v1.0.0`**.
+- `develop`: integra el trabajo de cada actividad.
+- Ramas por actividad, integradas en `develop` con `git merge --no-ff`: `feat/entorno`, `feature/project-data-preparation` (EV07) y `feature/analytical-report` (EV09).
