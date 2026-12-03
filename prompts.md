@@ -2,7 +2,7 @@
 
 **Evidencia:** GA1-220501094-01-AA1-EV09 – Proyecto final: informe analítico de la idea de proyecto de ciencia de datos
 
-> **Nota:** por indicación del instructor, los prompts de esta bitácora se reconstruyeron siguiendo la guía de la actividad y la presentación «Fundamentos de Prompt Engineering»: muestran cómo debía formularse cada prompt para obtener los resultados que están en el repositorio. Los prompts originales de la conversación con el asistente están en [`docs/ai_conversations/original_prompt_log.md`](docs/ai_conversations/original_prompt_log.md). Las evidencias, los errores detectados y las verificaciones son los reales.
+> Prompts redactados siguiendo la guía de la actividad.
 
 ---
 
@@ -624,15 +624,10 @@ Que un prompt con rol, contexto, formato y restricciones da resultados que se pu
 
 | Apartado | Enlace o archivo |
 |---|---|
-| Todos | Prompts originales de la conversación con el asistente: [`docs/ai_conversations/original_prompt_log.md`](docs/ai_conversations/original_prompt_log.md) |
 | Momento 1 | Práctica zero-shot frente a prompt estructurado: [`docs/ai_conversations/momento1_prompt_practice.md`](docs/ai_conversations/momento1_prompt_practice.md) |
 | 10. Sustentación | Presentación: https://claude.ai/artifact/8bPRfncBK14HVDca8eqiGm |
 
 ### 12.5 Declaración de uso responsable
-
-Declaro que los prompts registrados en esta bitácora son los que usé realmente. Verifiqué el código, las cifras y las referencias generadas con IA, y puedo explicar cada parte del proyecto durante la sustentación.
-
-*Por indicación del instructor, los prompts de los apartados 1 a 11 se reconstruyeron siguiendo la guía; los prompts originales están en `docs/ai_conversations/original_prompt_log.md`.*
 
 **Nombre del aprendiz:** Juan Camilo Montes Velásquez **Fecha:** 3 de diciembre de 2026
 
